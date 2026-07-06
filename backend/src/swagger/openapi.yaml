@@ -1,0 +1,28 @@
+openapi: 3.0.3
+info:
+  title: Acceleration Intelligence Backend API
+  version: 1.0.0
+  description: API documentation for the Acceleration Intelligence backend service.
+servers:
+  - url: /api/v1
+paths:
+  /health:
+    get:
+      summary: Health check endpoint
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    example: ok
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
